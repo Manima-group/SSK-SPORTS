@@ -1,16 +1,16 @@
 SSK SPORTS WEBSITE — SETUP GUIDE (about 15 minutes)
 ====================================================
 
-1) GET SITE-VISIT ENQUIRIES BY EMAIL  (Web3Forms, free up to 250 a month)
-   - Open https://web3forms.com and type the email address that should receive enquiries.
-   - They email you an "Access Key". Copy it.
-   - Open index.html in a text editor, search for:  const WEB3FORMS_KEY = '';
-     and paste the key between the quotes, e.g.  const WEB3FORMS_KEY = 'abcd-1234-...';
-   - Each enquiry arrives as an email with: name, phone, email, site address, a Google Maps
-     link to the pinned site, preferred date and time slot, project type, surface, area,
-     budget, start time and the customer's message. Call the customer, fix the visit and
-     collect any payment offline.
-   - If sending ever fails, the customer is shown a WhatsApp button with all their details filled in.
+1) SITE-VISIT ENQUIRIES COME TO WHATSAPP  (works now, no setup)
+   - When a customer sends the form, WhatsApp opens on their phone with a neat, ready-made
+     message to +91 79493 46141: contact details, site address + Google Maps pin, visit
+     date and time, project type, surface, area, budget and their note, with a reference
+     number like SSK-ABC123. They tap Send and it lands in your WhatsApp.
+   - If WhatsApp does not open by itself, the thank-you screen has a big
+     "WhatsApp didn't open? Tap here" button.
+   - To use a different WhatsApp number: open index.html, search for  const BIZ_WA
+     and change it, e.g.  const BIZ_WA = '919876543210';  (country code + number, no +).
+   - Call the customer, fix the visit and collect any payment offline.
 
 2) SEE YOUR WEBSITE TRAFFIC  (Google Analytics 4, free)
    - Go to https://analytics.google.com → Admin → Create → Property "SSK Sports Surfaces",
@@ -19,7 +19,7 @@ SSK SPORTS WEBSITE — SETUP GUIDE (about 15 minutes)
    - Open assets/analytics.js, replace G-XXXXXXXXXX with your ID. This one file covers every page.
    - Upload the site. In GA4 → Reports → Realtime you should see yourself within a minute.
    - In GA4 → Admin → Events, turn on "Mark as key event" for generate_lead
-     (that is a site-visit request). Also tracked: call_click, whatsapp_click, book_visit_click.
+     (a customer opened WhatsApp with a site-visit request). Also tracked: call_click, whatsapp_click, book_visit_click.
    Where to look:
      Reports → Realtime ............ who is on the site right now
      Reports → Acquisition ......... where visitors come from (Google, WhatsApp, Instagram…)
@@ -47,26 +47,19 @@ SSK SPORTS WEBSITE — SETUP GUIDE (about 15 minutes)
      back to the coloured pattern, nothing breaks). To be safe long-term, put copies in
      assets/projects/ and change the image links to point there.
 
-6) GET ENQUIRIES ON WHATSAPP TOO
-   Already working, no setup:
-   - After a customer sends the form, the thank-you screen shows a button
-     "Also send these details on WhatsApp". One tap opens WhatsApp to +91 79493 46141
-     with all their details typed in; they just press Send.
-   - If the email ever fails, the customer is offered the same WhatsApp message.
-   To change the receiving number: in index.html set  const BIZ_WA = '91XXXXXXXXXX';
-
-   OPTIONAL, fully automatic alert to your own WhatsApp (free, CallMeBot):
-   - Open https://www.callmebot.com/blog/free-api-whatsapp-messages/ and follow step 1:
-     from the phone that should get alerts, WhatsApp the CallMeBot number shown there the
-     message:  I allow callmebot to send me messages
-   - It replies with your apikey. In index.html fill in:
-       const CALLMEBOT_PHONE = '917949346141';
-       const CALLMEBOT_KEY   = 'your-apikey';
-   - Every enquiry then also arrives on that WhatsApp automatically.
-   - Trade-off: it's a free hobby service (no guarantee), and the key is visible in the
-     page source, so someone could send junk alerts to that number. Email stays the main copy.
-     For a business-grade setup later, use the official WhatsApp Business API (paid, e.g. via
-     Interakt / Wati / AiSensy) — ask and we can wire it up.
+6) OPTIONAL EXTRAS FOR ENQUIRIES (both off by default)
+   a) Automatic WhatsApp copy, even if the customer forgets to press Send (free, CallMeBot)
+      - Open https://www.callmebot.com/blog/free-api-whatsapp-messages/ and follow step 1:
+        from the phone that should get alerts, WhatsApp the CallMeBot number shown there
+        the message:  I allow callmebot to send me messages
+      - It replies with your apikey. In index.html fill in:
+          const CALLMEBOT_PHONE = '917949346141';
+          const CALLMEBOT_KEY   = 'your-apikey';
+      - Trade-off: free hobby service (no guarantee) and the key is visible in the page source.
+        For business-grade automatic messages later, use the official WhatsApp Business API
+        (paid, e.g. Interakt / Wati / AiSensy).
+   b) Email copy (free, Web3Forms): get a key at https://web3forms.com and paste it into
+      const WEB3FORMS_KEY = '';  in index.html.
 
 7) LOGO
    - Your logo lives in assets/logo.webp (website) and assets/logo.png (Google / sharing).

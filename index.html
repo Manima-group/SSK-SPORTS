@@ -689,7 +689,7 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
 }
 
 /* ---------- mobile fixes (keep at the very end) ---------- */
-.bk-wa{display:inline-flex;margin-top:16px;color:#0b1530;border-color:rgba(11,21,48,.25)}
+.bk-wa{display:inline-flex;align-items:center;gap:10px;margin-top:16px}.bk-wa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.bk-wa.pulse{animation:wpulse 1.4s ease-in-out 3}@keyframes wpulse{50%{box-shadow:0 0 0 10px rgba(197,242,58,.35)}}
 @media (max-width:760px){
   .fab{display:none!important}
   footer{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
@@ -1114,7 +1114,7 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
             <div class="field"><input class="inp" name="phone" placeholder="Mobile (10 digits)" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10"></div>
           </div>
           <div class="row2">
-            <div class="field"><input class="inp" name="email" placeholder="Email" type="email" autocomplete="email" required maxlength="120"></div>
+            <div class="field"><input class="inp" name="email" placeholder="Email (optional)" type="email" autocomplete="email" maxlength="120"></div>
             <div class="field"><input class="inp" name="pincode" id="pin" placeholder="Site PIN code" inputmode="numeric" required pattern="[1-9][0-9]{5}" maxlength="6"></div>
           </div>
           <div class="field loc-field">
@@ -1220,22 +1220,21 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
           <div class="field"><textarea class="inp" name="notes" placeholder="Anything we should know — indoor/outdoor, approx. size, timeline" maxlength="600"></textarea></div>
                               <p class="bk-err" id="bkErr" role="alert"></p>
           <button class="btn btn-solid magnetic bk-pay" type="submit" id="payBtn">
-            <span class="pay-lbl">Request site visit</span>
+            <span class="pay-lbl">Send request on WhatsApp</span>
             <span class="arr"><i>→</i><i>→</i></span>
           </button>
           <div class="trust">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-            <span>No payment online. We call you to confirm the visit and talk through charges.</span>
+            <span>Opens WhatsApp with your details filled in. No payment online — we call you to confirm the visit.</span>
           </div>
         </div>
 
         <div class="bk-done" id="bkDone" hidden>
           <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-          <h3 class="bk-h">Request received.</h3>
-          <p>Thank you! Your reference is <b id="bkId">—</b>.</p>
-          <p style="margin-top:6px">Our team will call you on <b id="bkPhone">—</b> to confirm the visit date and time. No payment is needed now.</p>
-          <a id="bkWa" class="btn btn-ghost bk-wa" href="https://wa.me/917949346141" target="_blank" rel="noopener">Also send these details on WhatsApp <span class="arr"><i>→</i><i>→</i></span></a>
-          <p id="bkPreview" class="mono" style="margin-top:10px;color:#a0412a" hidden>Preview mode: this request was not sent. Add your Web3Forms key to go live.</p>
+          <h3 class="bk-h">Almost done — press Send in WhatsApp.</h3>
+          <p>We've opened WhatsApp with your request (reference <b id="bkId">—</b>). Just tap <b>Send</b> and it reaches our team.</p>
+          <a id="bkWa" class="btn btn-solid bk-wa" href="https://wa.me/917949346141" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M8.5 8.5c.3 2.6 2.4 5 5 5.6l1.3-1.2 1.9.9-.3 1.6c-3.9.4-8-3.6-7.7-7.6l1.6-.3.9 1.9z"/></svg>WhatsApp didn't open? Tap here</a>
+          <p style="margin-top:14px">Once we get it, our team will call you on <b id="bkPhone">—</b> to confirm the visit. No payment is needed now.</p>
         </div>
       </form>
     </div>
@@ -1488,17 +1487,16 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
     $$('#pjGrid .pj').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f);
   }));
 
-  /* ================= SITE-VISIT ENQUIRY (no online payment) =================
-     Each request is emailed to you by Web3Forms (free, 250 enquiries/month).
-     1) Go to https://web3forms.com, enter the email that should receive enquiries, copy the Access Key.
-     2) Paste it below. Until then the form runs in PREVIEW mode (shows success, sends nothing). */
+  /* ================= SITE-VISIT ENQUIRY → WHATSAPP (no online payment) =================
+     When a customer sends the form, WhatsApp opens on their phone/computer with a ready-made
+     message to BIZ_WA. They press Send and it arrives in your WhatsApp. No setup needed. */
+  const BIZ_WA = '917949346141';  // WhatsApp number that receives enquiries (country code + number, no +)
+  /* OPTIONAL extras (leave empty to keep them off — see SETUP-GUIDE.txt):
+     CALLMEBOT_*  : also send an automatic copy to your WhatsApp the moment the form is sent (free, CallMeBot).
+     WEB3FORMS_KEY: also keep an email copy (free, Web3Forms). */
+  const CALLMEBOT_PHONE = '';
+  const CALLMEBOT_KEY = '';
   const WEB3FORMS_KEY = '';
-  const PREVIEW = !WEB3FORMS_KEY;
-  /* OPTIONAL: automatic WhatsApp alert to the business phone (free, via CallMeBot — see SETUP-GUIDE.txt).
-     Leave both empty to switch it off. Note: anyone can see this key in the page source. */
-  const CALLMEBOT_PHONE = '';   // your WhatsApp number with country code, e.g. '917949346141'
-  const CALLMEBOT_KEY = '';     // the apikey CallMeBot sends you
-  const BIZ_WA = '917949346141'; // WhatsApp number that receives the customer's "send on WhatsApp" message
   const track = (n, p) => { try { window.sskTrack && window.sskTrack(n, p); } catch (_) {} };
   const form = $('#form'), payBtn = $('#payBtn'), err = $('#bkErr');
   const dateEl = $('#visitDate');
@@ -1516,7 +1514,7 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
   const busy = on => { payBtn.disabled = on; payBtn.classList.toggle('loading', on); };
   const done = (ref, phone) => {
     $('#bkFields').hidden = true; $('#bkDone').hidden = false;
-    $('#bkId').textContent = ref; $('#bkPhone').textContent = '+91 ' + phone; $('#bkPreview').hidden = !PREVIEW;
+    $('#bkId').textContent = ref; $('#bkPhone').textContent = '+91 ' + phone; 
     form.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
@@ -1727,36 +1725,37 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
     if (payload.website) return done(ref, payload.phone);          // spam bot filled the hidden field — pretend success
     const opt = n => { const el = form.elements[n]; return el && el.selectedIndex > 0 ? el.options[el.selectedIndex].text : ''; };
     const btnTxt = s => ($(s + ' button.on') || {}).textContent || '';
-    const pin = payload.lat !== null ? `https://www.google.com/maps?q=${payload.lat},${payload.lng}` : 'Not pinned';
-    const msg = {
-      'Reference': ref, 'Name': payload.name, 'Phone': '+91 ' + payload.phone, 'Email': payload.email,
-      'Site address': payload.address, 'Landmark': payload.landmark, 'PIN code': payload.pincode, 'Map pin': pin,
-      'Preferred date': payload.visit_date, 'Time slot': btnTxt('#slots'),
-      'Project type': opt('project_type'), 'Surface / sport': payload.surface, 'Approx. area': opt('area_band'),
-      'Budget': opt('budget_band'), 'Start': btnTxt('#timeline'), 'Message': payload.notes, 'Sent from': location.href
-    };
-    const waText = 'Site visit request\n' + Object.entries(msg).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+    const SLOT = { morning: '9 AM – 12 PM', afternoon: '12 – 3 PM', evening: '3 – 6 PM' };
+    const nice = v => { try { return new Date(v + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); } catch (_) { return v; } };
+    const pin = payload.lat !== null ? `https://maps.google.com/?q=${payload.lat.toFixed(6)},${payload.lng.toFixed(6)}` : '';
+    const clean = v => String(v || '').replace(/[*_~`]/g, '').trim();
+    const line = (icon, label, v) => v ? `${icon} *${label}:* ${clean(v)}` : '';
+    const block = (...ls) => ls.filter(Boolean).join('\n');
+    const waText = [
+      `Hello SSK Sports Surfaces 👋\nI'd like to book a *site visit*.\n🧾 *Ref:* ${ref}`,
+      block(`━━━━━━ 👤 *CONTACT* ━━━━━━`, line('•', 'Name', payload.name), line('•', 'Phone', '+91 ' + payload.phone), line('•', 'Email', payload.email)),
+      block(`━━━━━━ 📍 *SITE* ━━━━━━`, line('•', 'Address', payload.address), line('•', 'Landmark', payload.landmark), line('•', 'PIN', payload.pincode), pin ? `• *Map:* ${pin}` : ''),
+      block(`━━━━━━ 📅 *VISIT* ━━━━━━`, line('•', 'Date', nice(payload.visit_date)), line('•', 'Time', SLOT[payload.slot] || btnTxt('#slots'))),
+      block(`━━━━━━ 🏟️ *PROJECT* ━━━━━━`, line('•', 'Type', opt('project_type')), line('•', 'Surface', payload.surface), line('•', 'Area', opt('area_band')), line('•', 'Budget', opt('budget_band')), line('•', 'Start', btnTxt('#timeline'))),
+      payload.notes ? block(`━━━━━━ 📝 *MESSAGE* ━━━━━━`, clean(payload.notes)) : '',
+      `Please call me to confirm the visit. Thank you!`,
+      `_Sent from ssksportssurface.com_`
+    ].filter(Boolean).join('\n\n');
     const wa = 'https://wa.me/' + BIZ_WA + '?text=' + encodeURIComponent(waText);
     $('#bkWa').href = wa;
-    busy(true);
-    try {
-      if (PREVIEW) await new Promise(r => setTimeout(r, 900));
-      else {
-        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `Site visit request ${ref}: ${payload.name}, ${payload.surface}`,
-                                 from_name: 'SSK Sports website', replyto: payload.email, ...msg }) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false) throw new Error(j.message || 'send failed');
-      }
-      if (!PREVIEW && CALLMEBOT_PHONE && CALLMEBOT_KEY)          // fire-and-forget WhatsApp alert to the business
-        new Image().src = 'https://api.callmebot.com/whatsapp.php?phone=' + CALLMEBOT_PHONE + '&apikey=' + encodeURIComponent(CALLMEBOT_KEY) + '&text=' + encodeURIComponent(waText.slice(0, 1500));
-      track('generate_lead', { form_name: 'site_visit', surface: payload.surface, project_type: payload.project_type, preview: PREVIEW });
-      done(ref, payload.phone);
-    } catch (x) {
-      err.innerHTML = 'Sorry, we couldn\'t send your request. Please <a href="' + wa + '" target="_blank" rel="noopener" style="text-decoration:underline">send it on WhatsApp</a> or call +91 79493 46141.';
-      track('form_error', { form_name: 'site_visit' });
-    } finally { busy(false); }
+
+    // Open WhatsApp right away (must happen inside the tap, or phones block it)
+    const win = window.open(wa, '_blank', 'noopener');
+    track('generate_lead', { form_name: 'site_visit', method: 'whatsapp', surface: payload.surface, project_type: payload.project_type });
+    done(ref, payload.phone);
+    if (!win) $('#bkWa').classList.add('pulse');                     // pop-up blocked → the big button does it
+
+    // Optional automatic copies — never block the customer
+    if (CALLMEBOT_PHONE && CALLMEBOT_KEY)
+      new Image().src = 'https://api.callmebot.com/whatsapp.php?phone=' + CALLMEBOT_PHONE + '&apikey=' + encodeURIComponent(CALLMEBOT_KEY) + '&text=' + encodeURIComponent(waText.slice(0, 1800));
+    if (WEB3FORMS_KEY)
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `Site visit request ${ref}: ${payload.name}`, from_name: 'SSK Sports website', message: waText.replace(/\*/g, '') }) }).catch(() => {});
   });
 })();
 </script>
