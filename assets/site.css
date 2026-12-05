@@ -697,3 +697,11 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
   .f-base span{overflow-wrap:anywhere}
   .f-big{font-size:13.2vw;letter-spacing:-.04em}
 }
+
+/* ---------- real logo ---------- */
+.logo-badge{display:inline-flex;align-items:center;background:#fff;border-radius:14px;padding:4px 9px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+.logo-badge img{display:block;height:46px;width:auto}
+.brand:hover .logo-badge{transform:translateY(-1px) scale(1.02)}
+.f-logo{margin-bottom:26px}.f-logo .logo-badge{padding:8px 14px;border-radius:18px}.f-logo .logo-badge img{height:84px}
+@media (min-width:761px){.f-base{padding-right:84px}}
+@media (max-width:620px){.logo-badge img{height:40px}.logo-badge{padding:3px 7px;border-radius:12px}}
