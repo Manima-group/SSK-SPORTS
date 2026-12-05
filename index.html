@@ -706,6 +706,17 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
 .f-logo{margin-bottom:26px}.f-logo .logo-badge{padding:8px 14px;border-radius:18px}.f-logo .logo-badge img{height:84px}
 @media (min-width:761px){.f-base{padding-right:84px}}
 @media (max-width:620px){.logo-badge img{height:40px}.logo-badge{padding:3px 7px;border-radius:12px}}
+
+/* ---------- performance fixes (keep at the very end) ----------
+   Live blur behind see-through boxes (backdrop-filter) and a full-screen blended noise layer
+   made the browser repaint everything on every scroll/3D frame. Solid backgrounds look the same. */
+body::before{mix-blend-mode:normal!important;opacity:.025!important}
+.nav.solid,.chip,.court-tag,.map-search,.map-status,.mbar,.drawer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav.solid{background:rgba(11,21,48,.97)}
+.chip{background:rgba(11,21,48,.88)}.court-tag{background:rgba(11,21,48,.85)}
+.map-status{background:rgba(11,21,48,.92)}.mbar{background:var(--ink)}
+.intro.done .intro-logo{filter:none}
+.gal img,.pj-photo{content-visibility:auto}
 </style>
 </head>
 <body>
@@ -1785,12 +1796,12 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
     try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
       const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
       if (/swiftshader|llvmpipe|software|basic render/i.test(name) && !q.has('force3d')) { renderer.dispose(); return; } } catch {}
-    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1 : 1.25));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
     const scene = new THREE.Scene();
@@ -1956,7 +1967,7 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
     // Adaptive quality, measured every second:
     //   tier 0 → full quality; tier 1 → lower resolution, no shadows; tier 2 → stop animating (keep the still 3D frame)
     let tier = 0, frozen = false, last = 0, winT = 0, winN = 0, winSum = 0, warm = 0;
-    const budget = touch ? 40 : 26;                          // ms per frame we tolerate (≈25 fps phones / ≈38 fps desktop)
+    const budget = touch ? 34 : 21;                          // ms per frame we tolerate (≈25 fps phones / ≈38 fps desktop)
     const degrade = () => { tier = 1; renderer.setPixelRatio(1); renderer.shadowMap.enabled = false;
       scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); resize(); };
     const adapt = now => {

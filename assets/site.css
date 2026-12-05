@@ -705,3 +705,14 @@ footer{padding:100px 0 30px;background:var(--ink);border-top:1px solid var(--lin
 .f-logo{margin-bottom:26px}.f-logo .logo-badge{padding:8px 14px;border-radius:18px}.f-logo .logo-badge img{height:84px}
 @media (min-width:761px){.f-base{padding-right:84px}}
 @media (max-width:620px){.logo-badge img{height:40px}.logo-badge{padding:3px 7px;border-radius:12px}}
+
+/* ---------- performance fixes (keep at the very end) ----------
+   Live blur behind see-through boxes (backdrop-filter) and a full-screen blended noise layer
+   made the browser repaint everything on every scroll/3D frame. Solid backgrounds look the same. */
+body::before{mix-blend-mode:normal!important;opacity:.025!important}
+.nav.solid,.chip,.court-tag,.map-search,.map-status,.mbar,.drawer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav.solid{background:rgba(11,21,48,.97)}
+.chip{background:rgba(11,21,48,.88)}.court-tag{background:rgba(11,21,48,.85)}
+.map-status{background:rgba(11,21,48,.92)}.mbar{background:var(--ink)}
+.intro.done .intro-logo{filter:none}
+.gal img,.pj-photo{content-visibility:auto}
