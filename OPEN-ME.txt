@@ -1,0 +1,7 @@
+SSK Sports Surfaces — website preview
+
+1. Extract (unzip) this whole folder first.
+2. Double-click index.html.
+3. Payment is simulated in this preview (no money is charged).
+
+To share as a link: drag this folder onto https://app.netlify.com/drop

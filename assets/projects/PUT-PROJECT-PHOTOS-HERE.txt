@@ -1,0 +1,3 @@
+Put your project photos here (JPG/WebP, about 1200 px wide).
+Then copy the "ADD YOUR OWN PROJECT" block in index.html or a surface page and point it at the photo.
+Always fill in the alt="..." text — it helps Google Images find you.
