@@ -67,3 +67,12 @@ SSK SPORTS WEBSITE — SETUP GUIDE (about 15 minutes)
      page source, so someone could send junk alerts to that number. Email stays the main copy.
      For a business-grade setup later, use the official WhatsApp Business API (paid, e.g. via
      Interakt / Wati / AiSensy) — ask and we can wire it up.
+
+7) LOGO
+   - Your logo lives in assets/logo.webp (website) and assets/logo.png (Google / sharing).
+     To change it, replace both files with the same names.
+   - Browser tab and phone home-screen icons: favicon.ico, favicon-32.png,
+     apple-touch-icon.png, icon-192.png, icon-512.png.
+   - The opening logo animation plays once per visit, lasts about 2 seconds, and visitors can
+     tap, scroll or press any key to skip. It is turned off for people who set
+     "reduce motion" on their phone.
