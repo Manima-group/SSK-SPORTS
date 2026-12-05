@@ -40,12 +40,14 @@ SSK SPORTS WEBSITE — SETUP GUIDE (about 15 minutes)
      block, remove the <!-- and --> around your copy, and fill in the project name, place,
      date, photo file name and a short alt="..." description.
 
-5) ABOUT THE PHOTOS
-   - The photos on the surface pages and project cards are your own photos from your
-     IndiaMART listing (ssksportssurface.com). They load straight from IndiaMART's image server.
-   - If you ever close the IndiaMART listing, those photos will stop showing (the page falls
-     back to the coloured pattern, nothing breaks). To be safe long-term, put copies in
-     assets/projects/ and change the image links to point there.
+5) ABOUT THE PHOTOS AND CLIENT LOGOS
+   - All photos are stored inside the website (assets/work/), taken from the SSK company
+     profile. Nothing loads from IndiaMART any more, so closing that listing changes nothing.
+     Each photo has a -480 (small) and -960 (large) .webp version.
+   - Client logos are in assets/clients/. To add one: save a .webp about 120 px tall, then copy
+     one <li>...</li> logo line inside BOTH copies of a row in the "CLIENTS" section of index.html.
+   - Testimonials roll automatically (they pause on hover and stay still for visitors who
+     turn off animations). To add one, copy a <li>...</li> card inside BOTH copies of a row.
 
 6) OPTIONAL EXTRAS FOR ENQUIRIES (both off by default)
    a) Automatic WhatsApp copy, even if the customer forgets to press Send (free, CallMeBot)
